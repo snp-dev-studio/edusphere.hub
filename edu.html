@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edu‑Sphere Hub · smart academic suite</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome 6 (free) for refined icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* soft fade animation + extra micro-interactions */
+    .fade { animation: fade 0.5s cubic-bezier(0.4, 0, 0.2, 1) both; }
+    @keyframes fade { from { opacity: 0; transform: translateY(20px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+    .glass {
+      background: rgba(255,255,255,0.4);
+      backdrop-filter: blur(14px) saturate(180%);
+      -webkit-backdrop-filter: blur(14px) saturate(180%);
+      border: 1px solid rgba(255,255,255,0.5);
+      border-right-color: rgba(255,255,255,0.2);
+      border-bottom-color: rgba(255,255,255,0.2);
+      box-shadow: 0 20px 40px -12px rgba(0,40,60,0.25), inset 0 1px 2px rgba(255,255,255,0.6);
+    }
+    .glass-dark {
+      background: rgba(15, 40, 50, 0.2);
+      backdrop-filter: blur(12px) saturate(160%);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .card-soft { transition: all 0.25s ease; }
+    .card-soft:hover {
+      transform: translateY(-6px) scale(1.01);
+      box-shadow: 0 30px 45px -15px rgba(0,80,100,0.3);
+    }
+    .btn-glow:hover {
+      box-shadow: 0 10px 25px -5px rgba(20, 150, 200, 0.5);
+      transform: scale(1.02);
+    }
+    .input-modern {
+      @apply w-full px-5 py-3 rounded-2xl border-0 bg-white/50 backdrop-blur-sm shadow-inner focus:ring-2 focus:ring-teal-300/70 outline-none transition;
+    }
+    /* subtle gradient overlays */
+    .bg-dots {
+      background-image: radial-gradient(circle at 30% 40%, rgba(255,255,255,0.3) 1px, transparent 1px);
+      background-size: 30px 30px;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased bg-gradient-to-br from-[#c2e5f0] via-[#d6f0ed] to-[#f0f9ff] min-h-screen relative">
+
+  <!-- floating abstract blobs (decorative) -->
+  <div class="fixed top-20 left-10 w-72 h-72 bg-teal-300/20 rounded-full blur-3xl -z-10"></div>
+  <div class="fixed bottom-10 right-10 w-80 h-80 bg-sky-300/30 rounded-full blur-3xl -z-10"></div>
+
+  <!-- NAVBAR (more refined) -->
+  <nav class="fixed top-0 left-0 w-full bg-white/70 backdrop-blur-xl border-b border-white/40 shadow-lg z-50 flex flex-wrap justify-between items-center px-6 md:px-12 py-3">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 bg-gradient-to-br from-teal-400 to-cyan-500 rounded-xl shadow flex items-center justify-center text-white text-xl font-bold">E</div>
+      <span class="font-semibold text-xl text-teal-800 tracking-tight">Edu‑Sphere<span class="text-cyan-600">Hub</span></span>
+    </div>
+    <div class="flex gap-4 items-center text-sm font-medium text-gray-600">
+      <button onclick="show('start')" class="hover:text-teal-700 transition flex items-center gap-1 px-3 py-2 rounded-full hover:bg-white/40"><i class="fas fa-home"></i> Home</button>
+      <button onclick="show('auth')" class="bg-white/50 backdrop-blur-sm border border-white/40 px-6 py-2 rounded-full text-teal-700 font-semibold shadow-md hover:shadow-xl transition flex items-center gap-2"><i class="fas fa-sign-in-alt"></i> Login</button>
+    </div>
+  </nav>
+
+  <div class="pt-24"></div> <!-- spacer for fixed navbar -->
+
+  <!-- ========== START SECTION (enhanced) ========= -->
+  <section id="start" class="fade min-h-screen flex items-center justify-center px-4 py-16">
+    <div class="max-w-6xl w-full text-center">
+      <!-- logo sphere -->
+      <div class="flex justify-center mb-8">
+        <div class="w-36 h-36 bg-gradient-to-br from-teal-400 to-cyan-400 rounded-3xl shadow-2xl flex items-center justify-center text-white text-6xl font-bold border-4 border-white/60">E</div>
+      </div>
+      <h1 class="text-5xl md:text-6xl font-extrabold bg-gradient-to-r from-teal-700 via-cyan-700 to-sky-700 bg-clip-text text-transparent drop-shadow-lg mb-4">Edu‑Sphere Hub</h1>
+      <p class="text-xl text-gray-700 max-w-2xl mx-auto mb-3">intelligent submission · seamless evaluation · unified education</p>
+      <div class="flex justify-center gap-2 text-gray-600 mb-12 flex-wrap">
+        <span class="bg-white/50 px-4 py-1 rounded-full text-sm"><i class="far fa-clock text-teal-600"></i> real‑time</span>
+        <span class="bg-white/50 px-4 py-1 rounded-full text-sm"><i class="fas fa-shield-alt text-teal-600"></i> encrypted</span>
+        <span class="bg-white/50 px-4 py-1 rounded-full text-sm"><i class="fas fa-chart-line text-teal-600"></i> analytics</span>
+      </div>
+
+      <!-- feature grid (beautiful cards) -->
+      <div class="grid md:grid-cols-3 gap-6 lg:gap-8 mb-16">
+        <div class="glass card-soft p-8 rounded-3xl text-left group hover:bg-white/30 transition">
+          <div class="w-12 h-12 bg-teal-500/30 rounded-2xl flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition">📤</div>
+          <h3 class="font-bold text-lg text-gray-800">Smart upload</h3>
+          <p class="text-gray-600 text-sm">drag & drop, version history, auto‑format</p>
+        </div>
+        <div class="glass card-soft p-8 rounded-3xl text-left group hover:bg-white/30 transition">
+          <div class="w-12 h-12 bg-sky-500/30 rounded-2xl flex items-center justify-center text-2xl mb-4">📝</div>
+          <h3 class="font-bold text-lg text-gray-800">Task creator</h3>
+          <p class="text-gray-600 text-sm">rubrics, deadlines, attach resources</p>
+        </div>
+        <div class="glass card-soft p-8 rounded-3xl text-left group hover:bg-white/30 transition">
+          <div class="w-12 h-12 bg-indigo-500/30 rounded-2xl flex items-center justify-center text-2xl mb-4">⏰</div>
+          <h3 class="font-bold text-lg text-gray-800">smart reminders</h3>
+          <p class="text-gray-600 text-sm">email & push, calendar sync</p>
+        </div>
+        <div class="glass card-soft p-8 rounded-3xl text-left group hover:bg-white/30 transition">
+          <div class="w-12 h-12 bg-amber-500/30 rounded-2xl flex items-center justify-center text-2xl mb-4">💬</div>
+          <h3 class="font-bold text-lg text-gray-800">context feedback</h3>
+          <p class="text-gray-600 text-sm">inline comments, voice notes</p>
+        </div>
+        <div class="glass card-soft p-8 rounded-3xl text-left group hover:bg-white/30 transition">
+          <div class="w-12 h-12 bg-emerald-500/30 rounded-2xl flex items-center justify-center text-2xl mb-4">🔒</div>
+          <h3 class="font-bold text-lg text-gray-800">secure vault</h3>
+          <p class="text-gray-600 text-sm">encrypted storage, role access</p>
+        </div>
+        <div class="glass card-soft p-8 rounded-3xl text-left group hover:bg-white/30 transition">
+          <div class="w-12 h-12 bg-rose-500/30 rounded-2xl flex items-center justify-center text-2xl mb-4">📊</div>
+          <h3 class="font-bold text-lg text-gray-800">deep analytics</h3>
+          <p class="text-gray-600 text-sm">performance trends, grade insights</p>
+        </div>
+      </div>
+
+      <!-- call to action -->
+      <button onclick="show('auth')" class="btn-glow bg-gradient-to-r from-teal-500 to-cyan-500 text-white text-lg px-16 py-5 rounded-full shadow-2xl hover:shadow-2xl transition-all flex items-center gap-3 mx-auto">
+        <i class="fas fa-rocket"></i> Get started
+      </button>
+      <p class="text-xs text-gray-400 mt-6">Edu‑Sphere</p>
+    </div>
+  </section>
+
+  <!-- ========== AUTH SECTION (sleeker) ========= -->
+  <section id="auth" class="hidden fade min-h-screen flex items-center justify-center px-4 py-12">
+    <div class="max-w-5xl w-full grid md:grid-cols-2 gap-8 items-start">
+      <!-- sign in card -->
+      <div class="glass p-8 md:p-10 rounded-4xl shadow-2xl border border-white/50">
+        <div class="flex items-center gap-3 mb-6">
+          <i class="fas fa-lock text-teal-600 text-xl bg-white/40 p-3 rounded-2xl"></i>
+          <h2 class="text-3xl font-light text-gray-800">welcome back</h2>
+        </div>
+        <input class="input-modern mb-4" placeholder="Login ID or email" value="student@edusphere">
+        <input type="password" class="input-modern mb-6" placeholder="Password" value="••••••••">
+        <div class="flex items-center justify-between mb-6 text-sm">
+          <label class="flex items-center gap-2 text-gray-600"><input type="checkbox" class="rounded bg-white/50"> Remember</label>
+          <a href="#" class="text-teal-700 hover:underline">forgot?</a>
+        </div>
+        <button onclick="show('role')" class="btn-glow w-full bg-gradient-to-r from-teal-600 to-cyan-600 text-white py-4 rounded-2xl font-semibold shadow-lg flex items-center justify-center gap-2"><i class="fas fa-arrow-right"></i> Sign in</button>
+        <div class="mt-6 text-center text-sm text-gray-500">continue with <span class="font-medium text-gray-700">US</span></div>
+      </div>
+      <!-- register card -->
+      <div class="glass p-8 md:p-10 rounded-4xl shadow-2xl border border-white/50">
+        <div class="flex items-center gap-3 mb-6">
+          <i class="fas fa-user-plus text-cyan-600 text-xl bg-white/40 p-3 rounded-2xl"></i>
+          <h2 class="text-3xl font-light text-gray-800">new account</h2>
+        </div>
+        <input class="input-modern mb-4" placeholder="Full name">
+        <input class="input-modern mb-4" placeholder="Email address">
+        <input type="password" class="input-modern mb-4" placeholder="Password">
+        <select class="input-modern mb-6">
+          <option>I am a student</option>
+          <option>I am faculty</option>
+        </select>
+        <button onclick="show('role')" class="btn-glow w-full bg-white/70 backdrop-blur-sm border border-white/50 text-teal-800 py-4 rounded-2xl font-semibold shadow-md hover:bg-white/90 flex items-center justify-center gap-2"><i class="fas fa-user-check"></i> Register</button>
+        <p class="text-xs text-gray-500 mt-5 text-center">by joining you agree to our terms</p>
+      </div>
+    </div>
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2">
+      <button onclick="show('start')" class="text-gray-500 bg-white/30 backdrop-blur-sm px-6 py-2 rounded-full text-sm flex items-center gap-2 hover:bg-white/50 transition"><i class="fas fa-chevron-left"></i> Back to home</button>
+    </div>
+  </section>
+
+  <!-- ========== ROLE SECTION (sleek selector) ========= -->
+  <section id="role" class="hidden fade min-h-screen flex items-center justify-center px-4">
+    <div class="max-w-3xl w-full text-center">
+      <div class="glass p-12 md:p-16 rounded-[4rem] shadow-2xl">
+        <i class="fas fa-compass text-5xl text-teal-600 bg-white/40 p-6 rounded-full mb-6"></i>
+        <h2 class="text-4xl font-light text-gray-800 mb-4">choose your path</h2>
+        <p class="text-gray-500 mb-10">dashboard tailored to your role</p>
+        <div class="grid md:grid-cols-2 gap-6">
+          <button onclick="show('student')" class="group glass-dark p-10 rounded-3xl hover:bg-white/40 transition-all border border-white/20">
+            <i class="fas fa-graduation-cap text-5xl text-teal-600 mb-4"></i>
+            <h3 class="text-2xl font-bold text-gray-800">student</h3>
+            <p class="text-sm text-gray-600">assignments, grades, submissions</p>
+          </button>
+          <button onclick="show('faculty')" class="group glass-dark p-10 rounded-3xl hover:bg-white/40 transition-all border border-white/20">
+            <i class="fas fa-chalkboard-teacher text-5xl text-indigo-600 mb-4"></i>
+            <h3 class="text-2xl font-bold text-gray-800">faculty</h3>
+            <p class="text-sm text-gray-600">create, review, analytics</p>
+          </button>
+        </div>
+        <button onclick="show('auth')" class="mt-12 text-gray-500 bg-white/30 px-8 py-3 rounded-full text-sm inline-flex items-center gap-2"><i class="fas fa-chevron-left"></i> back to login</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== STUDENT DASHBOARD (expanded, luxurious) ========= -->
+  <section id="student" class="hidden fade min-h-screen pb-16">
+    <!-- header with gradient -->
+    <div class="bg-gradient-to-r from-teal-700 to-cyan-600 text-white p-5 shadow-xl flex justify-between items-center px-8 md:px-16">
+      <h1 class="text-2xl font-semibold flex items-center gap-3"><i class="fas fa-smile-wink text-3xl"></i> Student cockpit</h1>
+      <button onclick="show('role')" class="bg-white/20 backdrop-blur-sm px-5 py-2 rounded-full text-sm flex items-center gap-2 hover:bg-white/30 transition"><i class="fas fa-sign-out-alt"></i> switch role</button>
+    </div>
+
+    <!-- main content -->
+    <div class="max-w-7xl mx-auto px-4 md:px-8 mt-10 space-y-10">
+      <!-- stats + progress -->
+      <div class="grid md:grid-cols-4 gap-5">
+        <div class="glass p-6 rounded-2xl flex items-center gap-4"><div class="w-10 h-10 bg-teal-200/50 rounded-xl flex items-center justify-center text-teal-700">📋</div><div><span class="text-xs text-gray-500">pending</span><div class="text-2xl font-bold">3</div></div></div>
+        <div class="glass p-6 rounded-2xl flex items-center gap-4"><div class="w-10 h-10 bg-green-200/50 rounded-xl flex items-center justify-center text-green-700">✅</div><div><span class="text-xs text-gray-500">submitted</span><div class="text-2xl font-bold">5</div></div></div>
+        <div class="glass p-6 rounded-2xl flex items-center gap-4"><div class="w-10 h-10 bg-amber-200/50 rounded-xl flex items-center justify-center text-amber-700">💬</div><div><span class="text-xs text-gray-500">feedbacks</span><div class="text-2xl font-bold">4</div></div></div>
+        <div class="glass p-6 rounded-2xl flex items-center gap-4"><div class="w-10 h-10 bg-blue-200/50 rounded-xl flex items-center justify-center text-blue-700">📊</div><div><span class="text-xs text-gray-500">avg grade</span><div class="text-2xl font-bold">87%</div></div></div>
+      </div>
+
+      <!-- upload area + upcoming hybrid -->
+      <div class="grid lg:grid-cols-3 gap-8">
+        <!-- left large card: upload with preview -->
+        <div class="lg:col-span-2 glass p-8 rounded-3xl">
+          <h2 class="text-xl font-bold flex gap-2 items-center mb-5"><i class="fas fa-cloud-upload-alt text-teal-600"></i> submit assignment</h2>
+          <div class="border-2 border-dashed border-teal-300/60 rounded-3xl p-10 text-center bg-white/20 mb-5 hover:bg-white/30 transition cursor-pointer">
+            <i class="fas fa-file-upload text-4xl text-teal-500 mb-3"></i>
+            <p class="text-gray-700 font-medium">drag & drop or <span class="text-teal-700 underline">browse</span></p>
+            <p class="text-xs text-gray-400 mt-1">PDF, DOC, ZIP up to 50MB</p>
+          </div>
+          <input type="file" class="text-sm mb-4">
+          <button class="bg-teal-600 text-white px-8 py-3 rounded-xl shadow-md hover:shadow-xl transition flex items-center gap-2"><i class="fas fa-paper-plane"></i> upload & notify</button>
+        </div>
+        <!-- right card: upcoming deadlines (with progress) -->
+        <div class="glass p-8 rounded-3xl">
+          <h2 class="font-bold text-xl mb-4 flex items-center gap-2"><i class="fas fa-calendar-alt text-teal-600"></i> deadlines</h2>
+          <ul class="space-y-4">
+            <li class="flex justify-between items-center border-b pb-2"><span>AI report <span class="text-xs text-gray-400">(3 days)</span></span> <span class="bg-red-100 text-red-600 px-3 py-1 rounded-full text-xs">pending</span></li>
+            <li class="flex justify-between items-center border-b pb-2"><span>Math homework</span> <span class="bg-red-100 text-red-600 px-3 py-1 rounded-full text-xs">tomorrow</span></li>
+            <li class="flex justify-between items-center border-b pb-2"><span>Database project</span> <span class="bg-amber-100 text-amber-600 px-3 py-1 rounded-full text-xs">draft</span></li>
+          </ul>
+          <div class="mt-6 p-4 bg-white/30 rounded-2xl"><span class="text-sm text-gray-600">completion streak</span><div class="h-2 w-full bg-gray-300 rounded-full mt-2"><div class="h-2 w-3/4 bg-teal-500 rounded-full"></div></div></div>
+        </div>
+      </div>
+
+      <!-- tasks table + announcements -->
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="glass p-8 rounded-3xl">
+          <h2 class="text-xl font-bold mb-4 flex gap-2"><i class="fas fa-tasks text-teal-600"></i> active tasks</h2>
+          <table class="w-full text-sm">
+            <thead class="border-b border-white/50 text-teal-800"><tr><th>subject</th><th>due</th><th>status</th><th></th></tr></thead>
+            <tbody>
+              <tr><td>AI report</td><td>may 12</td><td class="text-red-500">pending</td><td><button class="text-xs bg-teal-100 px-3 py-1 rounded-full">upload</button></td></tr>
+              <tr><td>Math hw</td><td>may 9</td><td class="text-red-500">pending</td><td><button class="text-xs bg-teal-100 px-3 py-1 rounded-full">upload</button></td></tr>
+              <tr><td>Physics lab</td><td>may 15</td><td class="text-amber-500">draft</td><td><button class="text-xs bg-gray-200 px-3 py-1 rounded-full">edit</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="glass p-8 rounded-3xl">
+          <h2 class="text-xl font-bold mb-4 flex gap-2"><i class="fas fa-bullhorn text-cyan-600"></i> announcements</h2>
+          <div class="space-y-3">
+            <div class="bg-white/30 p-4 rounded-xl flex gap-3 items-start"><i class="fas fa-star text-amber-500 text-sm mt-1"></i><div><span class="font-medium">Mid‑sem submissions open</span><p class="text-xs text-gray-600">until 20 may – upload all pending</p></div></div>
+            <div class="bg-white/30 p-4 rounded-xl flex gap-3 items-start"><i class="fas fa-bell text-teal-500 text-sm mt-1"></i><div><span class="font-medium">guest lecture: AI ethics</span><p class="text-xs text-gray-600">may 10 at 3pm (online)</p></div></div>
+            <div class="bg-white/30 p-4 rounded-xl flex gap-3 items-start"><i class="fas fa-trophy text-amber-500 text-sm mt-1"></i><div><span class="font-medium">coding hackathon</span><p class="text-xs text-gray-600">register by friday</p></div></div>
+          </div>
+        </div>
+      </div>
+      <!-- extra micro: recent grades -->
+      <div class="glass p-8 rounded-3xl flex flex-wrap justify-between items-center">
+        <span class="font-bold"><i class="fas fa-chart-simple text-teal-600 mr-2"></i> recent grade: AI draft – 92/100 (A)</span>
+        <span class="text-sm text-gray-500">last updated 2h ago</span>
+      </div>
+      <div class="text-center"><button onclick="show('role')" class="text-sm text-gray-500 bg-white/30 px-6 py-2 rounded-full inline-flex items-center gap-2"><i class="fas fa-chevron-left"></i> back to role selection</button></div>
+    </div>
+  </section>
+
+  <!-- ========== FACULTY DASHBOARD (rich & comprehensive) ========= -->
+  <section id="faculty" class="hidden fade min-h-screen pb-16">
+    <div class="bg-gradient-to-r from-indigo-800 to-purple-700 text-white p-5 shadow-xl flex justify-between items-center px-8 md:px-16">
+      <h1 class="text-2xl font-semibold flex items-center gap-3"><i class="fas fa-chalkboard-teacher text-3xl"></i> Faculty command center</h1>
+      <button onclick="show('role')" class="bg-white/20 backdrop-blur-sm px-5 py-2 rounded-full text-sm flex items-center gap-2 hover:bg-white/30 transition"><i class="fas fa-exchange-alt"></i> switch</button>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 md:px-8 mt-10 space-y-10">
+      <!-- metrics with icons -->
+      <div class="grid md:grid-cols-4 gap-5">
+        <div class="glass p-6 rounded-2xl flex items-center gap-4"><div class="w-10 h-10 bg-indigo-200/50 rounded-xl flex items-center justify-center text-indigo-800">📌</div><div><span class="text-xs text-gray-500">assignments</span><div class="text-2xl font-bold">6</div></div></div>
+        <div class="glass p-6 rounded-2xl flex items-center gap-4"><div class="w-10 h-10 bg-amber-200/50 rounded-xl flex items-center justify-center text-amber-800">⌛</div><div><span class="text-xs text-gray-500">pending reviews</span><div class="text-2xl font-bold">12</div></div></div>
+        <div class="glass p-6 rounded-2xl flex items-center gap-4"><div class="w-10 h-10 bg-green-200/50 rounded-xl flex items-center justify-center text-green-800">👥</div><div><span class="text-xs text-gray-500">active students</span><div class="text-2xl font-bold">48</div></div></div>
+        <div class="glass p-6 rounded-2xl flex items-center gap-4"><div class="w-10 h-10 bg-blue-200/50 rounded-xl flex items-center justify-center text-blue-800">📝</div><div><span class="text-xs text-gray-500">feedbacks left</span><div class="text-2xl font-bold">27</div></div></div>
+      </div>
+
+      <!-- create assignment + quick review -->
+      <div class="grid lg:grid-cols-2 gap-8">
+        <div class="glass p-8 rounded-3xl">
+          <h2 class="text-xl font-bold flex gap-2 items-center mb-5"><i class="fas fa-plus-circle text-indigo-600"></i> publish new assignment</h2>
+          <input class="input-modern mb-3" placeholder="title (e.g. Neural networks paper)">
+          <textarea class="input-modern mb-3" rows="2" placeholder="description, rubric ..."></textarea>
+          <div class="flex gap-3 mb-3">
+            <input type="date" class="input-modern w-1/2">
+            <select class="input-modern w-1/2"><option>class: AI 401</option><option>CS 201</option></select>
+          </div>
+          <button class="bg-indigo-600 text-white px-8 py-3 rounded-xl shadow-md hover:shadow-xl flex items-center gap-2"><i class="fas fa-upload"></i> publish to students</button>
+        </div>
+        <div class="glass p-8 rounded-3xl">
+          <h2 class="text-xl font-bold flex gap-2 items-center mb-5"><i class="fas fa-clipboard-list text-indigo-600"></i> quick review (latest)</h2>
+          <div class="space-y-3 max-h-64 overflow-auto pr-2">
+            <div class="bg-white/30 p-3 rounded-xl flex justify-between"><span>ali_ai_report.pdf</span><span class="text-xs text-gray-600">just now</span><button class="text-indigo-700 text-xs font-semibold">review</button></div>
+            <div class="bg-white/30 p-3 rounded-xl flex justify-between"><span>fatima_web.docx</span><span class="text-xs text-gray-600">15 min ago</span><button class="text-indigo-700 text-xs font-semibold">review</button></div>
+            <div class="bg-white/30 p-3 rounded-xl flex justify-between"><span>Omar_database.zip</span><span class="text-xs text-gray-600">1h ago</span><button class="text-indigo-700 text-xs font-semibold">review</button></div>
+          </div>
+          <button class="mt-4 text-indigo-600 text-sm flex items-center gap-1"><i class="fas fa-chevron-circle-right"></i> see all submissions</button>
+        </div>
+      </div>
+
+      <!-- submissions table + feedback panel side by side -->
+      <div class="grid lg:grid-cols-3 gap-8">
+        <div class="lg:col-span-2 glass p-8 rounded-3xl">
+          <h2 class="text-xl font-bold mb-4 flex gap-2"><i class="fas fa-folder-open text-indigo-600"></i> pending reviews</h2>
+          <table class="w-full text-left text-sm">
+            <thead class="border-b text-indigo-900"><tr><th>student</th><th>assignment</th><th>submitted</th><th>action</th></tr></thead>
+            <tbody>
+              <tr><td>Ali R.</td><td>AI report</td><td>2h ago</td><td><button class="bg-indigo-100 px-3 py-1 rounded-full text-indigo-800">evaluate</button></td></tr>
+              <tr><td>Fatima S.</td><td>web dev</td><td>5h ago</td><td><button class="bg-indigo-100 px-3 py-1 rounded-full text-indigo-800">evaluate</button></td></tr>
+              <tr><td>Zayn M.</td><td>database</td><td>yesterday</td><td><button class="bg-indigo-100 px-3 py-1 rounded-full text-indigo-800">evaluate</button></td></tr>
+              <tr><td>Lina K.</td><td>AI report</td><td>yesterday</td><td><button class="bg-indigo-100 px-3 py-1 rounded-full text-indigo-800">evaluate</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="glass p-8 rounded-3xl">
+          <h2 class="text-xl font-bold mb-4 flex gap-2"><i class="fas fa-comment-dots text-indigo-600"></i> send feedback</h2>
+          <select class="input-modern mb-3"><option>Student: Ali</option><option>Fatima</option><option>Omar</option></select>
+          <textarea class="input-modern mb-3" rows="3" placeholder="write comment ..."></textarea>
+          <div class="flex gap-2 mb-4">
+            <button class="bg-indigo-100 px-4 py-2 rounded-xl text-sm"><i class="far fa-smile"></i></button>
+            <button class="bg-indigo-100 px-4 py-2 rounded-xl text-sm"><i class="fas fa-paperclip"></i></button>
+          </div>
+          <button class="bg-indigo-600 text-white w-full py-3 rounded-xl flex items-center justify-center gap-2"><i class="fas fa-paper-plane"></i> send to student</button>
+        </div>
+      </div>
+
+      <!-- analytics snippet and extra -->
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="glass p-8 rounded-3xl flex items-center gap-5"><i class="fas fa-chart-pie text-4xl text-indigo-600"></i><div><span class="text-xs text-gray-500">submission rate (this week)</span><div class="text-2xl font-bold">78% <span class="text-sm font-normal text-gray-500">↑12%</span></div></div></div>
+        <div class="glass p-8 rounded-3xl flex items-center gap-5"><i class="fas fa-clock text-4xl text-amber-600"></i><div><span class="text-xs text-gray-500">average response time</span><div class="text-2xl font-bold">3.2h <span class="text-sm font-normal text-gray-500">faster</span></div></div></div>
+      </div>
+
+      <div class="text-center"><button onclick="show('role')" class="text-sm text-gray-500 bg-white/30 px-6 py-2 rounded-full inline-flex items-center gap-2"><i class="fas fa-chevron-left"></i> back to role selection</button></div>
+    </div>
+  </section>
+
+  <!-- small javascript (show/hide) + smooth scroll -->
+  <script>
+    function show(id) {
+      document.querySelectorAll("section").forEach(s => s.classList.add("hidden"));
+      document.getElementById(id).classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+  <!-- (optional) dummy prevent page reload on any button click -->
+  <script>
+    document.querySelectorAll('button:not([onclick])').forEach(btn => btn.addEventListener('click', e => e.preventDefault()));
+  </script>
+</body>
+</html>
